@@ -1,4 +1,4 @@
-# QA report — v1.0.0
+# QA report — v1.1.0
 
 ## Executed checks
 

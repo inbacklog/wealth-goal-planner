@@ -36,7 +36,7 @@ test('NaN / Infinity rejected', () => {assert.throws(()=>E.simulate(plan({return
 test('Invalid frequency or coercible string rejected', () => {assert.throws(()=>E.simulate(plan({frequency:'weekly'})));assert.throws(()=>E.simulate(plan({start:'50000'})));});
 test('Final partial year appears in annual export', () => {const r=E.simulate(plan({target:6500,start:0,contribution:500,returnRate:0}));assert.equal(E.annualRows(r).at(-1).month,13);});
 test('Increasing contributions cannot delay a nominal goal with positive return', () => {const a=E.simulate(plan({contribution:200})),b=E.simulate(plan({contribution:700}));assert.ok(b.hitMonth<a.hitMonth);});
-test('Increasing initial capital cannot delay a nominal goal', () => {const a=E.simulate(plan({start:50000})),b=E.simulate(plan({start:80000}));assert.ok(b.hitMonth<a.hitMonth);});
+test('Increasing initial capital cannot delay a nominal goal', () => {const a=E.simulate(plan({start:10000})),b=E.simulate(plan({start:100000}));assert.ok(b.hitMonth<a.hitMonth);});
 test('Scenario horizon cutoff is not called infinity', () => {const r=E.simulate(plan({target:1e9,start:1,contribution:0,returnRate:1,maxYears:1}));assert.equal(r.hitMonth,null);assert.equal(r.months,12);});
 test('All extreme allowed inputs stay finite', () => {for(const ret of [-50,0,50])for(const freq of ['monthly','yearly']){const r=project({start:1e9,contribution:1e9,returnRate:ret,frequency:freq,fee:10,increase:20,inflation:15,realTarget:true},1200);assert.ok(Number.isFinite(r.balance));}});
 // Seeded randomized independent closed-form & inverse checks.

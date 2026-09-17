@@ -10,8 +10,8 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
   const DEFAULTS = Object.freeze({
-    target: 500000, start: 50000, contribution: 500, frequency: 'monthly',
-    returnRate: 7, fee: 0, inflation: 2, increase: 0,
+    target: 250000, start: 10000, contribution: 300, frequency: 'monthly',
+    returnRate: 6, fee: 0, inflation: 2, increase: 0,
     realTarget: false, maxYears: 60, years: 20, mode: 'time'
   });
   const LIMITS = Object.freeze({

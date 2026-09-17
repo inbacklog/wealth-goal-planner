@@ -72,18 +72,18 @@
         <form id="planForm" novalidate>
           <div class="money-grid">
             <div class="field"><label for="target" data-i18n="target">Πόσα θέλω να φτάσω</label>
-              <div class="number-wrap"><span>€</span><input id="target" name="target" type="number" inputmode="decimal" min="1" max="1000000000" step="1000" value="500000" aria-describedby="targetHint"></div>
-              <div class="field-bottom"><span class="hint" id="targetHint" data-i18n="targetHint">Ο τελικός σου στόχος</span><div class="chips"><button type="button" data-set="target" data-value="500000">500k</button><button type="button" data-set="target" data-value="600000">600k</button></div></div>
+              <div class="number-wrap"><span>€</span><input id="target" name="target" type="number" inputmode="decimal" min="1" max="1000000000" step="1000" value="250000" aria-describedby="targetHint"></div>
+              <div class="field-bottom"><span class="hint" id="targetHint" data-i18n="targetHint">Ο τελικός σου στόχος</span><div class="chips"><button type="button" data-set="target" data-value="100000">100k</button><button type="button" data-set="target" data-value="250000">250k</button><button type="button" data-set="target" data-value="500000">500k</button><button type="button" data-set="target" data-value="1000000">1M</button></div></div>
             </div>
             <div class="field"><label for="start" data-i18n="start">Πόσα έχω ήδη</label>
-              <div class="number-wrap"><span>€</span><input id="start" name="start" type="number" inputmode="decimal" min="0" max="1000000000" step="1000" value="50000" aria-describedby="startHint"></div>
-              <div class="field-bottom"><span class="hint" id="startHint"></span><div class="chips"><button type="button" data-set="start" data-value="50000">50k</button><button type="button" data-set="start" data-value="80000">80k</button></div></div>
+              <div class="number-wrap"><span>€</span><input id="start" name="start" type="number" inputmode="decimal" min="0" max="1000000000" step="1000" value="10000" aria-describedby="startHint"></div>
+              <div class="field-bottom"><span class="hint" id="startHint"></span><div class="chips"><button type="button" data-set="start" data-value="0">0</button><button type="button" data-set="start" data-value="10000">10k</button><button type="button" data-set="start" data-value="50000">50k</button><button type="button" data-set="start" data-value="100000">100k</button></div></div>
             </div>
           </div>
           <div class="field" id="contributionField"><div class="label-row"><label for="contribution" data-i18n="contribution">Πόσα θα προσθέτω</label>
             <div class="mini-segment" role="group" aria-label="Συχνότητα καταβολής"><button type="button" data-frequency="monthly" aria-pressed="true" data-i18n="month">Μήνα</button><button type="button" data-frequency="yearly" aria-pressed="false" data-i18n="year">Έτος</button></div></div>
-            <div class="number-wrap"><span>€</span><input id="contribution" name="contribution" type="number" inputmode="decimal" min="0" max="1000000000" step="50" value="500" aria-describedby="contributionHint"><small id="contributionUnit">/ μήνα</small></div>
-            <input class="range" id="contributionRange" type="range" min="0" max="2500" step="25" value="500" aria-label="Ρύθμιση καταβολής">
+            <div class="number-wrap"><span>€</span><input id="contribution" name="contribution" type="number" inputmode="decimal" min="0" max="1000000000" step="50" value="300" aria-describedby="contributionHint"><small id="contributionUnit">/ μήνα</small></div>
+            <input class="range" id="contributionRange" type="range" min="0" max="2500" step="25" value="300" aria-label="Ρύθμιση καταβολής">
             <div class="field-bottom"><span class="hint" id="contributionHint"></span><span class="hint" data-i18n="endPeriod">Στο τέλος κάθε περιόδου</span></div>
           </div>
           <div class="field" id="yearsField" hidden><label for="years" data-i18n="yearsTarget">Σε πόσα χρόνια θέλω να φτάσω</label>
@@ -92,9 +92,9 @@
             <div class="field-bottom"><span class="hint" data-i18n="solveHint">Υπολογίζουμε την απαραίτητη καταβολή.</span><div class="mini-segment" role="group" aria-label="Συχνότητα καταβολής"><button type="button" data-frequency="monthly" aria-pressed="true" data-i18n="month">Μήνα</button><button type="button" data-frequency="yearly" aria-pressed="false" data-i18n="year">Έτος</button></div></div>
           </div>
           <div class="field return-field"><label for="returnRate" data-i18n="returnRate">Ετήσια απόδοση που υποθέτω</label>
-            <div class="number-wrap"><input id="returnRate" name="returnRate" type="number" inputmode="decimal" min="-50" max="50" step="0.5" value="7" aria-describedby="returnHint"><small>%</small></div>
-            <input class="range" id="returnRange" type="range" min="-5" max="20" step="0.5" value="7" aria-label="Ρύθμιση ετήσιας απόδοσης">
-            <div class="field-bottom"><span class="hint" id="returnHint" data-i18n="returnHint">Υπόθεση, όχι υπόσχεση.</span><div class="chips"><button type="button" data-set="returnRate" data-value="3">3%</button><button type="button" data-set="returnRate" data-value="7">7%</button><button type="button" data-set="returnRate" data-value="10">10%</button></div></div>
+            <div class="number-wrap"><input id="returnRate" name="returnRate" type="number" inputmode="decimal" min="-50" max="50" step="0.5" value="6" aria-describedby="returnHint"><small>%</small></div>
+            <input class="range" id="returnRange" type="range" min="-5" max="20" step="0.5" value="6" aria-label="Ρύθμιση ετήσιας απόδοσης">
+            <div class="field-bottom"><span class="hint" id="returnHint" data-i18n="returnHint">Υπόθεση, όχι υπόσχεση.</span><div class="chips"><button type="button" data-set="returnRate" data-value="3">3%</button><button type="button" data-set="returnRate" data-value="6">6%</button><button type="button" data-set="returnRate" data-value="8">8%</button><button type="button" data-set="returnRate" data-value="10">10%</button></div></div>
           </div>
           <details class="advanced" id="advanced"><summary><svg class="icon"><use href="#i-chevron"/></svg><span data-i18n="advanced">Λίγο πιο αναλυτικά</span><span id="advancedCount"></span></summary>
             <div class="advanced-content">
@@ -147,10 +147,32 @@
     <section class="saved-section" id="savedSection" hidden><div class="section-heading"><div><p class="eyebrow muted" data-i18n="savedEyebrow">ΓΙΑ ΝΑ ΤΑ ΣΥΓΚΡΙΝΕΙΣ</p><h2 data-i18n="savedTitle">Τα σενάριά σου</h2></div><button class="text-button" id="clearSavedBtn" data-i18n="clearSaved">Διαγραφή όλων</button></div><p class="hint" data-i18n="savedHint">Μόνο σε αυτόν τον browser. Έως 4 σενάρια — χωρίς λογαριασμό.</p><div class="saved-grid" id="savedGrid"></div></section>
     <details class="card breakdown" id="breakdown"><summary><div><svg class="icon"><use href="#i-chart"/></svg><span data-i18n="breakdown">Δες την εξέλιξη ανά έτος</span></div><svg class="icon"><use href="#i-chevron"/></svg></summary><div class="breakdown-content"><div class="section-heading"><p class="hint" data-i18n="breakdownHint">Ποσά στο τέλος κάθε έτους. Η τελευταία γραμμή μπορεί να είναι μέρος έτους.</p><button class="button small" id="exportBtn"><svg class="icon"><use href="#i-download"/></svg><span data-i18n="export">Εξαγωγή CSV</span></button></div><div class="table-scroll"><table id="yearTable"></table></div></div></details>
     <section class="bottom-note"><svg class="icon"><use href="#i-info"/></svg><p data-i18n-html="bottomNote"><strong>Δεν υπάρχει μία «σωστή» απόδοση.</strong> Δοκίμασε και χαμηλότερα ποσοστά. Το εργαλείο δεν προτείνει επενδύσεις και δεν υπολογίζει την πιθανότητα να πετύχεις τον στόχο.</p></section>
-    <footer class="footer"><div><strong>wealth goal planner</strong><span data-i18n="footerTag">Λιγότερη πολυπλοκότητα. Περισσότερη εικόνα.</span></div><div class="footer-links"><button class="text-button" id="methodBtn" data-i18n="method">Παραδοχές & απόρρητο</button><button class="text-button" id="installBtn"><svg class="icon"><use href="#i-download"/></svg><span data-i18n="install">Στο κινητό σου</span></button><a href="https://github.com/inbacklog/wealth-goal-planner" target="_blank" rel="noopener noreferrer">GitHub ↗</a><small>v1.0.0 · inbacklog</small></div></footer>
+    <footer class="footer"><div><strong>wealth goal planner</strong><span data-i18n="footerTag">Λιγότερη πολυπλοκότητα. Περισσότερη εικόνα.</span></div><div class="footer-links"><button class="text-button" id="methodBtn" data-i18n="method">Παραδοχές & απόρρητο</button><button class="text-button" id="installBtn"><svg class="icon"><use href="#i-download"/></svg><span data-i18n="install">Στο κινητό σου</span></button><a href="https://github.com/inbacklog/wealth-goal-planner" target="_blank" rel="noopener noreferrer">GitHub ↗</a><small>v1.1.0 · inbacklog</small></div></footer>
   </main>
   <button class="mobile-result" id="mobileResult"><span id="mobileLabel" data-i18n="mobileLabel">Ο στόχος σου σε</span><strong id="mobileValue">—</strong><svg class="icon"><use href="#i-arrow"/></svg></button>
-  <button class="coffee-fab" id="coffeeBtn" aria-label="Buy me a coffee" title="Buy me a coffee"><svg class="icon"><use href="#i-coffee"/></svg><span class="coffee-label" data-i18n="coffeeTooltip">Κερνάς έναν καφέ;</span></button>
+  <button class="coffee-fab" id="coffeeBtn" aria-expanded="false" aria-controls="supportCard" aria-label="Buy me a coffee" title="Buy me a coffee"><svg class="icon"><use href="#i-coffee"/></svg><span class="coffee-label" data-i18n="coffeeTooltip">Κερνάς έναν καφέ;</span></button>
+  <aside class="support-card" id="supportCard" hidden aria-label="Support options">
+    <div class="support-head"><h3 data-i18n="supportTitle">Buy me a coffee</h3><button class="support-close" id="supportClose" type="button" aria-label="Close">×</button></div>
+    <p class="support-intro" data-i18n="supportIntro">Optional support if you found the app useful.</p>
+    <section class="support-section" aria-label="Buy Me a Coffee">
+      <h4 data-i18n="supportBmcTitle">1) Buy Me a Coffee</h4>
+      <a class="support-address" href="https://buymeacoffee.com/inbacklog" target="_blank" rel="noopener noreferrer">buymeacoffee.com/inbacklog</a>
+      <img class="support-qr" src="assets/buymeacoffee-qr.png" alt="Buy Me a Coffee QR code">
+      <div class="support-actions">
+        <a class="ghost support-link" href="https://buymeacoffee.com/inbacklog" target="_blank" rel="noopener noreferrer" data-i18n="supportBmcOpen">Open Buy Me a Coffee</a>
+      </div>
+      <p class="support-note" data-i18n="supportBmcNote">Simple option for most users.</p>
+    </section>
+    <section class="support-section" aria-label="Bitcoin Lightning">
+      <h4 data-i18n="supportLightningTitle">2) Bitcoin Lightning wallet</h4>
+      <a class="support-address" href="lightning:doableshrimp862@walletofsatoshi.com">doableshrimp862@walletofsatoshi.com</a>
+      <img class="support-qr" src="assets/wallet-of-satoshi-qr.png" alt="Wallet of Satoshi Lightning QR code">
+      <div class="support-actions">
+        <button class="ghost support-copy" id="supportCopy" type="button" data-i18n="supportLightningCopy">Copy Lightning address</button>
+      </div>
+      <p class="support-note" data-i18n="supportLightningNote">Alternative option for privacy/crypto-friendly users.</p>
+    </section>
+  </aside>
   <div class="toast" id="toast" role="status" hidden></div>
   <span class="sr-only" id="liveResult" role="status" aria-live="polite" aria-atomic="true"></span>
   <dialog id="infoDialog" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="icon-button" id="closeDialog" aria-label="Κλείσιμο"><svg class="icon"><use href="#i-close"/></svg></button></div><div id="dialogBody" class="dialog-body"></div></dialog>
