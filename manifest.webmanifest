@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Wealth Goal Planner",
+  "short_name": "Wealth Goal",
+  "description": "Ο στόχος σου, ένα απλό πλάνο. Υπολογιστής υποθετικών επενδυτικών σεναρίων.",
+  "lang": "el",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f3",
+  "theme_color": "#174f42",
+  "categories": ["finance", "education", "utilities"],
+  "prefer_related_applications": false,
+  "icons": [
+    {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

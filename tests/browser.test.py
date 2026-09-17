@@ -1,0 +1,151 @@
+"""Browser interaction/layout smoke tests; no network needed.
+Run: python tests/browser.test.py
+Needs Playwright and a local Chromium binary. Uses in-memory HTML and a mocked
+localStorage, so it does not claim a live deployment or physical-device test.
+"""
+from pathlib import Path
+import json
+import os
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT.parent
+html = (ROOT / 'index.html').read_text()
+html = html.replace('<link rel="stylesheet" href="styles.css">', '<style>' + (ROOT / 'styles.css').read_text() + '</style>')
+html = html.replace('<script src="engine.js" defer></script>', '').replace('<script src="app.js" defer></script>', '')
+html = html.replace('</body>', '<script>window.WGP_STANDALONE=true;</script><script>' + (ROOT / 'engine.js').read_text() + '</script><script>' + (ROOT / 'app.js').read_text() + '</script></body>')
+storage_js = """(()=>{const data={};Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>data[k]??null,setItem:(k,v)=>data[k]=String(v),removeItem:k=>delete data[k]}});})();"""
+checks=[]
+def check(name, condition):
+    assert condition, name
+    checks.append(name)
+    print('PASS',name)
+
+with sync_playwright() as pw:
+    executable=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium')
+    browser=pw.chromium.launch(headless=True,executable_path=executable,args=['--no-sandbox'])
+    context=browser.new_context(viewport={'width':1440,'height':1050},accept_downloads=True)
+    page=context.new_page()
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.evaluate(storage_js)
+    page.set_content(html,wait_until='load')
+    page.wait_for_timeout(250)
+    def settle():page.wait_for_timeout(180)
+    def fill(key,value):page.locator('#'+key).fill(str(value));settle()
+    def reset():page.locator('#resetBtn').click();settle()
+
+    check('Initial Greek result: 21 years 5 months',page.locator('#resultNumber').inner_text()=='21 χρόνια και 5 μήνες')
+    check('Default result and matrix render without invalid states',not page.locator('#inputError').is_visible() and page.locator('#scenarioTable tbody tr').count()==5)
+    original=page.locator('#resultNumber').inner_text()
+    fill('start',80000)
+    check('Changing start amount updates result instantly',page.locator('#resultNumber').inner_text()!=original)
+    page.locator('[data-set="target"][data-value="600000"]').click();settle()
+    check('Preset target buttons work',page.locator('#target').input_value()=='600000')
+    reset()
+    page.locator('[data-frequency="yearly"]').first.click();settle()
+    check('Frequency toggle preserves annual total (500 monthly -> 6000 annual)',page.locator('#contribution').input_value()=='6000')
+    check('Annual payment timing changes the actual result',page.locator('#resultNumber').inner_text()!=original)
+    page.locator('[data-frequency="monthly"]').first.click();settle()
+    check('Frequency toggle reverses correctly',page.locator('#contribution').input_value()=='500')
+    page.locator('[data-mode="contribution"]').click();settle()
+    check('Inverse mode hides contribution input and shows horizon',page.locator('#yearsField').is_visible() and not page.locator('#contributionField').is_visible())
+    check('Inverse mode calculates a euro amount', '€' in page.locator('#resultNumber').inner_text())
+    fill('years',15)
+    check('Inverse horizon updates and table includes selected row',page.locator('#scenarioTable button[aria-pressed="true"]').count()==1)
+    page.locator('#advanced summary').click()
+    page.locator('#realTarget').check();settle()
+    fill('inflation',3)
+    fill('fee',.5)
+    fill('increase',2)
+    check('Advanced fees, inflation and step-up work',not page.locator('#inputError').is_visible() and 'Σήμερα' in page.locator('#balanceSub').inner_text())
+    check('Inflation-adjusted target is explicit',page.locator('#warning').is_visible() and 'ονομαστικά' in page.locator('#warning').inner_text())
+    page.locator('#enBtn').click();settle()
+    check('English language fully switches main view',page.locator('html').get_attribute('lang')=='en' and 'month' in page.locator('#resultNumber').inner_text())
+    page.locator('#themeBtn').click()
+    check('Dark theme works',page.locator('html').get_attribute('data-theme')=='dark')
+    page.screenshot(path=str(OUT/'wealth_dark_preview.png'),full_page=True)
+    page.locator('#themeBtn').click()
+    page.locator('#elBtn').click();settle()
+    reset()
+    fill('returnRate',-10)
+    fill('contribution',0)
+    check('Negative investment growth is not hidden',page.locator('#growthValue').inner_text().startswith('-') and 'negative' in page.locator('#growthValue').get_attribute('class'))
+    check('Negative rate slider correctly extends its lower range',page.locator('#returnRange').get_attribute('min')=='-10')
+    check('Unreached goal reports horizon, not fake success','Πάνω από' in page.locator('#resultNumber').inner_text())
+    reset()
+    fill('start',600000)
+    check('Already-reached goal handles month zero',page.locator('#resultNumber').inner_text()=='Ήδη εκεί')
+    fill('target','')
+    check('Blank invalid input does not silently calculate',page.locator('#inputError').is_visible() and page.locator('#shareBtn').is_disabled())
+    fill('target',-100)
+    check('Negative target blocked',page.locator('#inputError').is_visible())
+    reset()
+    check('Reset restores valid defaults',not page.locator('#inputError').is_visible() and page.locator('#start').input_value()=='50000')
+    page.locator('#scenarioTable button[data-row="1000"][data-rate="5"]').click();settle()
+    check('Scenario matrix cells apply values',page.locator('#contribution').input_value()=='1000' and page.locator('#returnRate').input_value()=='5')
+    page.locator('#saveBtn').click();settle()
+    check('Scenario can be saved in browser storage abstraction',page.locator('.saved-card').count()==1)
+    page.locator('#saveBtn').click();settle()
+    check('Identical scenario is not duplicated',page.locator('.saved-card').count()==1)
+    fill('start',80000)
+    page.locator('#saveBtn').click();settle()
+    check('Second scenario saved',page.locator('.saved-card').count()==2)
+    page.locator('[data-load]').first.click();settle()
+    check('Saved scenario restores its parameters',page.locator('#start').input_value()=='50000')
+    page.locator('[data-remove]').last.click();settle()
+    check('Single saved scenario can be deleted',page.locator('.saved-card').count()==1)
+    page.locator('#clearSavedBtn').click();settle()
+    check('All saves can be cleared',not page.locator('#savedSection').is_visible())
+    page.locator('#shareBtn').click()
+    link=page.locator('#shareUrl').input_value()
+    check('Sharing has all assumptions in fragment and correct live base',link.startswith('https://inbacklog.github.io/wealth-goal-planner/#v=1') and 'contribution=1000' in link and 'start=50000' in link)
+    page.keyboard.press('Escape')
+    check('Dialog closes with Escape',not page.locator('#infoDialog').is_visible())
+    page.locator('#coffeeBtn').click()
+    check('Coffee uses existing exact donation link',page.locator('a.coffee-link').get_attribute('href')=='https://buymeacoffee.com/inbacklog')
+    page.locator('#closeDialog').click()
+    page.locator('#methodBtn').click()
+    check('Method and privacy notes available','r/12' in page.locator('#dialogBody').inner_text())
+    page.locator('#closeDialog').click()
+    page.locator('#installBtn').click()
+    check('Phone installation instructions available','iPhone' in page.locator('#dialogBody').inner_text() and 'Android' in page.locator('#dialogBody').inner_text())
+    page.locator('#closeDialog').click()
+    page.locator('#breakdown summary').click()
+    with page.expect_download() as info:
+        page.locator('#exportBtn').click()
+    download=info.value
+    export_path=OUT/'wealth_csv_test.csv'
+    download.save_as(export_path)
+    check('CSV export downloads UTF-8 data',export_path.read_bytes().startswith(b'\xef\xbb\xbf') and 'Wealth Goal Planner' in export_path.read_text(encoding='utf-8-sig'))
+    export_path.unlink()
+    page.locator('#breakdown summary').click()
+    reset()
+    # Same-document hash restoration, without a network navigation.
+    page.evaluate("location.hash='v=1&target=600000&start=80000&contribution=300&returnRate=5&lang=en'")
+    settle()
+    check('Shared URL restores scenario on hash change',page.locator('#target').input_value()=='600000' and page.locator('#start').input_value()=='80000' and page.locator('html').get_attribute('lang')=='en')
+    page.evaluate("location.hash='v=1&target=-1&returnRate=7'")
+    settle()
+    check('Invalid shared URL safely falls back to defaults',page.locator('#target').input_value()=='500000' and not page.locator('#inputError').is_visible())
+    page.locator('#elBtn').click();reset()
+    # Test widths in both languages and both modes, including 320px.
+    for width,height in [(1440,1050),(1280,900),(768,1024),(390,844),(360,800),(320,720),(844,390)]:
+        page.set_viewport_size({'width':width,'height':height});settle()
+        for mode in ['time','contribution']:
+            page.locator(f'[data-mode="{mode}"]').click();settle()
+            metrics=page.evaluate('({viewport:innerWidth,scroll:document.documentElement.scrollWidth})')
+            check(f'No page overflow at {width}px / {mode}',metrics['scroll']<=metrics['viewport'])
+    page.locator('[data-mode="time"]').click();settle()
+    page.set_viewport_size({'width':1440,'height':1050});page.evaluate('window.scrollTo(0,0)');settle()
+    page.screenshot(path=str(OUT/'wealth_desktop_preview.png'),full_page=True)
+    page.screenshot(path=str(OUT/'wealth_desktop_top.png'),full_page=False)
+    page.set_viewport_size({'width':390,'height':844});page.evaluate('window.scrollTo(0,0)');settle()
+    page.screenshot(path=str(OUT/'wealth_mobile_preview.png'),full_page=True)
+    page.screenshot(path=str(OUT/'wealth_mobile_top.png'),full_page=False)
+    check('No JavaScript page errors throughout UI tests',not errors)
+    browser.close()
+
+report={'checks_passed':len(checks),'checks':checks,'javascript_errors':errors,'test_environment':'Headless system Chromium; in-memory HTML; mock localStorage; no live deployment; responsive viewport emulation, not physical iPhone/Android.'}
+(OUT/'wealth_browser_results.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+print(f'\n{len(checks)} browser checks passed.')

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="el" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#174f42">
+  <meta name="description" content="Ένα απλό πλάνο για τον οικονομικό σου στόχο. Άλλαξε ποσά, δες σενάρια και μοιράσου το πλάνο σου. Χωρίς εγγραφή.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Wealth Goal">
+  <meta property="og:title" content="Wealth Goal Planner">
+  <meta property="og:description" content="Ο στόχος σου, ένα απλό πλάνο. Δες τι αλλάζει με τον χρόνο, τις καταβολές και την απόδοση.">
+  <meta property="og:type" content="website">
+  <title>Wealth Goal Planner · Ο στόχος σου, ένα απλό πλάνο</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script src="engine.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#planner" data-i18n="skip">Πήγαινε στον υπολογιστή</a>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M5 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V9Zm12 0h2a3 3 0 0 1 0 6h-2M3 22h17M8 2v3m4-4v4m4-3v3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M7 15l4-4 3 2 6-7"/></symbol>
+  </defs></svg>
+  <header class="header shell">
+    <a href="./" class="brand" aria-label="Wealth Goal Planner">
+      <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="9" y="23" width="5" height="9" rx="2"/><rect x="18" y="16" width="5" height="16" rx="2"/><rect x="27" y="8" width="5" height="24" rx="2"/></svg></span>
+      <span>wealth<span class="brand-secondary">goal planner</span></span>
+    </a>
+    <div class="header-actions">
+      <span class="connection" id="connection" hidden></span>
+      <button class="text-button help-top" id="helpBtn"><svg class="icon"><use href="#i-info"/></svg><span data-i18n="how">Πώς λειτουργεί</span></button>
+      <div class="language" aria-label="Language"><button id="elBtn" lang="el" aria-pressed="true">EL</button><button id="enBtn" lang="en" aria-pressed="false">EN</button></div>
+      <button class="icon-button" id="themeBtn" aria-label="Σκούρο θέμα" title="Σκούρο θέμα"><svg class="icon"><use id="themeIcon" href="#i-moon"/></svg></button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div><p class="eyebrow" data-i18n="eyebrow">ΟΙ ΣΤΟΧΟΙ ΣΟΥ, ΣΕ ΑΡΙΘΜΟΥΣ</p>
+      <h1 data-i18n-html="heroTitle">Το αύριο ξεκινά<br>από <em>ένα απλό πλάνο.</em></h1>
+      <p class="intro-copy" data-i18n="heroCopy">Βάλε τον στόχο σου. Άλλαξε τα ποσά. Δες πώς ο χρόνος και οι καταβολές κάνουν τη διαφορά.</p></div>
+      <div class="intro-note"><span class="tiny-icon"><svg class="icon"><use href="#i-shield"/></svg></span><span data-i18n-html="privacyShort">Χωρίς εγγραφή. Χωρίς συνδρομή.<br><strong>Οι υπολογισμοί μένουν στη συσκευή σου.</strong></span></div>
+    </section>
+    <div class="mode-row" id="planner">
+      <div class="segmented mode-switch" role="group" aria-label="Τρόπος υπολογισμού">
+        <button data-mode="time" aria-pressed="true"><span class="mode-number">01</span><span data-i18n="modeTime">Πότε φτάνω στον στόχο;</span></button>
+        <button data-mode="contribution" aria-pressed="false"><span class="mode-number">02</span><span data-i18n="modeContribution">Πόσα χρειάζεται να βάζω;</span></button>
+      </div>
+      <button class="text-button reset" id="resetBtn"><svg class="icon"><use href="#i-reset"/></svg><span data-i18n="reset">Επαναφορά</span></button>
+    </div>
+    <noscript><div class="notice">Η εφαρμογή χρειάζεται JavaScript στον browser για να κάνει τους υπολογισμούς.</div></noscript>
+    <div class="workspace">
+      <section class="card input-card" aria-labelledby="inputTitle">
+        <div class="section-heading"><h2 id="inputTitle" data-i18n="yourPlan">Το πλάνο σου</h2><span class="live-badge"><span></span><span data-i18n="live">Ζωντανά</span></span></div>
+        <form id="planForm" novalidate>
+          <div class="money-grid">
+            <div class="field"><label for="target" data-i18n="target">Πόσα θέλω να φτάσω</label>
+              <div class="number-wrap"><span>€</span><input id="target" name="target" type="number" inputmode="decimal" min="1" max="1000000000" step="1000" value="500000" aria-describedby="targetHint"></div>
+              <div class="field-bottom"><span class="hint" id="targetHint" data-i18n="targetHint">Ο τελικός σου στόχος</span><div class="chips"><button type="button" data-set="target" data-value="500000">500k</button><button type="button" data-set="target" data-value="600000">600k</button></div></div>
+            </div>
+            <div class="field"><label for="start" data-i18n="start">Πόσα έχω ήδη</label>
+              <div class="number-wrap"><span>€</span><input id="start" name="start" type="number" inputmode="decimal" min="0" max="1000000000" step="1000" value="50000" aria-describedby="startHint"></div>
+              <div class="field-bottom"><span class="hint" id="startHint"></span><div class="chips"><button type="button" data-set="start" data-value="50000">50k</button><button type="button" data-set="start" data-value="80000">80k</button></div></div>
+            </div>
+          </div>
+          <div class="field" id="contributionField"><div class="label-row"><label for="contribution" data-i18n="contribution">Πόσα θα προσθέτω</label>
+            <div class="mini-segment" role="group" aria-label="Συχνότητα καταβολής"><button type="button" data-frequency="monthly" aria-pressed="true" data-i18n="month">Μήνα</button><button type="button" data-frequency="yearly" aria-pressed="false" data-i18n="year">Έτος</button></div></div>
+            <div class="number-wrap"><span>€</span><input id="contribution" name="contribution" type="number" inputmode="decimal" min="0" max="1000000000" step="50" value="500" aria-describedby="contributionHint"><small id="contributionUnit">/ μήνα</small></div>
+            <input class="range" id="contributionRange" type="range" min="0" max="2500" step="25" value="500" aria-label="Ρύθμιση καταβολής">
+            <div class="field-bottom"><span class="hint" id="contributionHint"></span><span class="hint" data-i18n="endPeriod">Στο τέλος κάθε περιόδου</span></div>
+          </div>
+          <div class="field" id="yearsField" hidden><label for="years" data-i18n="yearsTarget">Σε πόσα χρόνια θέλω να φτάσω</label>
+            <div class="number-wrap"><input id="years" name="years" type="number" inputmode="numeric" min="1" max="100" step="1" value="20"><small data-i18n="yearsUnit">χρόνια</small></div>
+            <input class="range" id="yearsRange" type="range" min="1" max="50" step="1" value="20" aria-label="Χρονικός στόχος">
+            <div class="field-bottom"><span class="hint" data-i18n="solveHint">Υπολογίζουμε την απαραίτητη καταβολή.</span><div class="mini-segment" role="group" aria-label="Συχνότητα καταβολής"><button type="button" data-frequency="monthly" aria-pressed="true" data-i18n="month">Μήνα</button><button type="button" data-frequency="yearly" aria-pressed="false" data-i18n="year">Έτος</button></div></div>
+          </div>
+          <div class="field return-field"><label for="returnRate" data-i18n="returnRate">Ετήσια απόδοση που υποθέτω</label>
+            <div class="number-wrap"><input id="returnRate" name="returnRate" type="number" inputmode="decimal" min="-50" max="50" step="0.5" value="7" aria-describedby="returnHint"><small>%</small></div>
+            <input class="range" id="returnRange" type="range" min="-5" max="20" step="0.5" value="7" aria-label="Ρύθμιση ετήσιας απόδοσης">
+            <div class="field-bottom"><span class="hint" id="returnHint" data-i18n="returnHint">Υπόθεση, όχι υπόσχεση.</span><div class="chips"><button type="button" data-set="returnRate" data-value="3">3%</button><button type="button" data-set="returnRate" data-value="7">7%</button><button type="button" data-set="returnRate" data-value="10">10%</button></div></div>
+          </div>
+          <details class="advanced" id="advanced"><summary><svg class="icon"><use href="#i-chevron"/></svg><span data-i18n="advanced">Λίγο πιο αναλυτικά</span><span id="advancedCount"></span></summary>
+            <div class="advanced-content">
+              <label class="switch-row" for="realTarget"><span><strong data-i18n="realTarget">Στόχος σε σημερινά χρήματα</strong><small data-i18n="realHint">Αύξηση του στόχου για να καλύπτει τον πληθωρισμό.</small></span><input type="checkbox" id="realTarget" name="realTarget" role="switch"></label>
+              <div class="advanced-grid">
+                <div class="field small-field"><label for="inflation" data-i18n="inflation">Πληθωρισμός / έτος</label><div class="number-wrap"><input id="inflation" type="number" min="0" max="15" step="0.1" value="2" inputmode="decimal"><small>%</small></div></div>
+                <div class="field small-field"><label for="fee" data-i18n="fee">Έξοδα / έτος</label><div class="number-wrap"><input id="fee" type="number" min="0" max="10" step="0.1" value="0" inputmode="decimal"><small>%</small></div></div>
+                <div class="field small-field"><label for="increase" data-i18n="increase">Αύξηση καταβολής / έτος</label><div class="number-wrap"><input id="increase" type="number" min="-20" max="20" step="1" value="0" inputmode="decimal"><small>%</small></div></div>
+                <div class="field small-field" id="maxYearsField"><label for="maxYears" data-i18n="maxYears">Όριο αναζήτησης</label><div class="number-wrap"><input id="maxYears" type="number" min="1" max="100" step="1" value="60" inputmode="numeric"><small data-i18n="yearsUnit">χρόνια</small></div></div>
+              </div>
+              <p class="hint" data-i18n="feeHint">Η απόδοση πιο πάνω είναι πριν από τα έξοδα. Μην τα αφαιρείς δύο φορές. Δεν υπολογίζονται φόροι ή αναλήψεις.</p>
+            </div>
+          </details>
+          <p class="input-error" id="inputError" role="alert" hidden></p>
+        </form>
+        <p class="input-foot"><svg class="icon"><use href="#i-info"/></svg><span data-i18n="inputFoot">Δεν χρειάζεται να ξέρεις από επενδύσεις. Άλλαξε ένα ποσό και δες τη διαφορά.</span></p>
+      </section>
+      <div class="results" id="results">
+        <section class="result-hero" aria-labelledby="resultTitle">
+          <div class="result-top"><span class="eyebrow" id="resultTitle" data-i18n="estimatedGoal">Ο ΣΤΟΧΟΣ ΣΟΥ, ΥΠΟΘΕΤΙΚΑ, ΣΕ</span><span class="goal-chip" id="goalChip"></span></div>
+          <div class="result-number" id="resultNumber">—</div>
+          <p class="result-caption" id="resultCaption"></p>
+          <div class="result-divider"></div>
+          <p class="result-explain" id="resultExplain"></p>
+        </section>
+        <div class="stat-grid">
+          <section class="card stat"><span class="stat-label" id="balanceLabel" data-i18n="balance">Τελικό ποσό</span><strong id="balanceValue">—</strong><small id="balanceSub"></small></section>
+          <section class="card stat"><span class="stat-label" data-i18n="ownMoney">Δικά σου χρήματα</span><strong id="investedValue">—</strong><small data-i18n="ownSub">Αρχικό + καταβολές</small></section>
+          <section class="card stat"><span class="stat-label" data-i18n="growth">Κέρδος / ζημιά</span><strong class="accent" id="growthValue">—</strong><small data-i18n="growthSub">Μετά τα έξοδα, πριν φόρους</small></section>
+        </div>
+        <section class="card chart-card" aria-labelledby="chartTitle">
+          <div class="section-heading"><div><p class="eyebrow muted" data-i18n="yourJourney">Η ΔΙΑΔΡΟΜΗ ΣΟΥ</p><h2 id="chartTitle" data-i18n="chartTitle">Κάθε μικρό βήμα μετράει.</h2></div><span class="chart-tag" data-i18n="chartTag">Υποθετική εξέλιξη</span></div>
+          <div class="chart-legend"><span><i class="dot portfolio"></i><span data-i18n="portfolio">Χαρτοφυλάκιο</span></span><span><i class="dot deposits"></i><span data-i18n="ownMoney">Δικά σου χρήματα</span></span><span><i class="dot goal"></i><span data-i18n="goal">Στόχος</span></span></div>
+          <div class="chart-wrap" id="chartWrap"><svg id="chart" role="img" aria-labelledby="svgTitle svgDesc"></svg><div class="chart-tooltip" id="chartTooltip" hidden></div></div>
+          <div class="milestones" id="milestones"></div>
+        </section>
+        <div class="notice" id="warning" hidden></div>
+        <div class="result-actions"><button class="button primary" id="shareBtn"><svg class="icon"><use href="#i-share"/></svg><span data-i18n="share">Μοιράσου το πλάνο</span></button><button class="button" id="saveBtn"><svg class="icon"><use href="#i-bookmark"/></svg><span data-i18n="save">Κράτησε το σενάριο</span></button></div>
+        <p class="result-disclaimer" data-i18n="disclaimer">Μαθηματικό σενάριο, όχι πρόβλεψη. Οι πραγματικές αποδόσεις μεταβάλλονται και μπορεί να υπάρξουν ζημιές.</p>
+      </div>
+    </div>
+    <section class="insights" id="insights" aria-label="Εναλλακτικά σενάρια"></section>
+    <section class="card scenarios" aria-labelledby="scenarioTitle">
+      <div class="section-heading"><div><p class="eyebrow muted" data-i18n="whatIf">ΚΑΙ ΑΝ ΑΛΛΑΞΩ ΚΑΤΙ;</p><h2 id="scenarioTitle" data-i18n="scenarioTitle">Μικρές αλλαγές, διαφορετικά σενάρια.</h2></div><span class="outline-badge" data-i18n="tryCell">Πάτησε ένα κελί για δοκιμή</span></div>
+      <p class="section-description" id="scenarioDescription"></p>
+      <p class="scroll-hint" data-i18n="scrollHint">Σύρε οριζόντια για περισσότερες αποδόσεις →</p>
+      <div class="table-scroll" tabindex="0" aria-label="Πίνακας σεναρίων, οριζόντια κύλιση"><table id="scenarioTable"></table></div>
+      <p class="table-foot" id="tableFoot"></p>
+    </section>
+    <section class="saved-section" id="savedSection" hidden><div class="section-heading"><div><p class="eyebrow muted" data-i18n="savedEyebrow">ΓΙΑ ΝΑ ΤΑ ΣΥΓΚΡΙΝΕΙΣ</p><h2 data-i18n="savedTitle">Τα σενάριά σου</h2></div><button class="text-button" id="clearSavedBtn" data-i18n="clearSaved">Διαγραφή όλων</button></div><p class="hint" data-i18n="savedHint">Μόνο σε αυτόν τον browser. Έως 4 σενάρια — χωρίς λογαριασμό.</p><div class="saved-grid" id="savedGrid"></div></section>
+    <details class="card breakdown" id="breakdown"><summary><div><svg class="icon"><use href="#i-chart"/></svg><span data-i18n="breakdown">Δες την εξέλιξη ανά έτος</span></div><svg class="icon"><use href="#i-chevron"/></svg></summary><div class="breakdown-content"><div class="section-heading"><p class="hint" data-i18n="breakdownHint">Ποσά στο τέλος κάθε έτους. Η τελευταία γραμμή μπορεί να είναι μέρος έτους.</p><button class="button small" id="exportBtn"><svg class="icon"><use href="#i-download"/></svg><span data-i18n="export">Εξαγωγή CSV</span></button></div><div class="table-scroll"><table id="yearTable"></table></div></div></details>
+    <section class="bottom-note"><svg class="icon"><use href="#i-info"/></svg><p data-i18n-html="bottomNote"><strong>Δεν υπάρχει μία «σωστή» απόδοση.</strong> Δοκίμασε και χαμηλότερα ποσοστά. Το εργαλείο δεν προτείνει επενδύσεις και δεν υπολογίζει την πιθανότητα να πετύχεις τον στόχο.</p></section>
+    <footer class="footer"><div><strong>wealth goal planner</strong><span data-i18n="footerTag">Λιγότερη πολυπλοκότητα. Περισσότερη εικόνα.</span></div><div class="footer-links"><button class="text-button" id="methodBtn" data-i18n="method">Παραδοχές & απόρρητο</button><button class="text-button" id="installBtn"><svg class="icon"><use href="#i-download"/></svg><span data-i18n="install">Στο κινητό σου</span></button><a href="https://github.com/inbacklog/wealth-goal-planner" target="_blank" rel="noopener noreferrer">GitHub ↗</a><small>v1.0.0 · inbacklog</small></div></footer>
+  </main>
+  <button class="mobile-result" id="mobileResult"><span id="mobileLabel" data-i18n="mobileLabel">Ο στόχος σου σε</span><strong id="mobileValue">—</strong><svg class="icon"><use href="#i-arrow"/></svg></button>
+  <button class="coffee-fab" id="coffeeBtn" aria-label="Buy me a coffee" title="Buy me a coffee"><svg class="icon"><use href="#i-coffee"/></svg><span class="coffee-label" data-i18n="coffeeTooltip">Κερνάς έναν καφέ;</span></button>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <span class="sr-only" id="liveResult" role="status" aria-live="polite" aria-atomic="true"></span>
+  <dialog id="infoDialog" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="icon-button" id="closeDialog" aria-label="Κλείσιμο"><svg class="icon"><use href="#i-close"/></svg></button></div><div id="dialogBody" class="dialog-body"></div></dialog>
+</body>
+</html>
