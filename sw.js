@@ -2,7 +2,7 @@
  * Increment VERSION whenever changing app files in a future release.
  */
 'use strict';
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const PREFIX = 'wealth-goal-planner-' + new URL(self.registration.scope).pathname + '-';
 const CACHE = PREFIX + VERSION;
 const ASSETS = ['./','./index.html','./styles.css','./engine.js','./app.js','./manifest.webmanifest','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/icon-maskable.png'];
@@ -19,6 +19,8 @@ self.addEventListener('fetch',event=>{
   // Serve a consistent, versioned app shell; installation of new sw.js preloads
   // the new release atomically. A normal tab-close and reopen activates updates.
   if(request.mode==='navigate'){
+    // Leave the sitemap and other static documents to the server.
+    if(url.pathname!==new URL(scope).pathname&&url.pathname!==new URL('index.html',scope).pathname)return;
     event.respondWith(caches.open(CACHE).then(async cache=>(await cache.match('./index.html'))||fetch(request)));
     return;
   }

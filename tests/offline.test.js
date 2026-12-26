@@ -31,6 +31,8 @@ async function get(url,mode='cors',method='GET'){let promise;callbacks.fetch({re
  await lifecycle('activate');assert.ok(buckets.has(other));assert.ok(!buckets.has(old));passed('Only this app’s old cache is removed; other apps preserved');
  offline=true;
  const home=await get(scope,'navigate');assert.ok(home.body.includes('Wealth Goal Planner'));passed('Offline navigation returns cached HTML');
+ assert.equal(await get(scope+'sitemap.xml','navigate'),null);passed('Sitemap requests bypass the offline app shell');
+ assert.equal((await get(scope+'index.html?from=link','navigate')).body,home.body);passed('Explicit index links still work offline');
  const script=await get(scope+'app.js');assert.ok(script.body.includes('COFFEE_URL'));passed('Offline JS served from app cache');
  const css=await get(scope+'styles.css?test=1');assert.ok(css.body.includes(':root'));passed('Cached shell assets tolerate query strings');
  assert.equal(await get('https://buymeacoffee.com/inbacklog','navigate'),null);passed('External donation service is not intercepted');

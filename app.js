@@ -14,7 +14,7 @@
   const T = {
     el: {
       scrollHint:'Σύρε οριζόντια για περισσότερες αποδόσεις →',skip:'Πήγαινε στον υπολογιστή',how:'Πώς λειτουργεί',eyebrow:'ΟΙ ΣΤΟΧΟΙ ΣΟΥ, ΣΕ ΑΡΙΘΜΟΥΣ',
-      heroTitle:'Το αύριο ξεκινά<br>από <em>ένα απλό πλάνο.</em>',heroCopy:'Βάλε τον στόχο σου. Άλλαξε τα ποσά. Δες πώς ο χρόνος και οι καταβολές κάνουν τη διαφορά.',
+      heroTitle:'Το αύριο ξεκινά<br>από <em>ένα απλό πλάνο.</em>',heroCopy:'Όρισε έναν στόχο αποταμίευσης και σύγκρινε σενάρια με διαφορετικές καταβολές και αποδόσεις.',
       privacyShort:'Χωρίς εγγραφή. Χωρίς συνδρομή.<br><strong>Οι υπολογισμοί μένουν στη συσκευή σου.</strong>',
       modeTime:'Πότε φτάνω στον στόχο;',modeContribution:'Πόσα χρειάζεται να βάζω;',reset:'Επαναφορά',yourPlan:'Το πλάνο σου',live:'Ζωντανά',
       target:'Πόσα θέλω να φτάσω',targetHint:'Ο τελικός σου στόχος',start:'Πόσα έχω ήδη',contribution:'Πόσα θα προσθέτω',month:'Μήνα',year:'Έτος',
@@ -53,7 +53,7 @@
     },
     en: {
       scrollHint:'Swipe horizontally for more return scenarios →',skip:'Skip to calculator',how:'How it works',eyebrow:'YOUR GOALS, IN NUMBERS',heroTitle:'Your tomorrow starts<br>with <em>a simple plan.</em>',
-      heroCopy:'Set your goal. Adjust the numbers. See how time and regular contributions make a difference.',privacyShort:'No sign-up. No subscription.<br><strong>Calculations stay on your device.</strong>',
+      heroCopy:'Set a savings goal and compare scenarios with different contributions and rates of return.',privacyShort:'No sign-up. No subscription.<br><strong>Calculations stay on your device.</strong>',
       modeTime:'When will I reach my goal?',modeContribution:'How much should I put in?',reset:'Reset',yourPlan:'Your plan',live:'Live',
       target:'The amount I want to reach',targetHint:'Your final goal',start:'The amount I already have',contribution:'The amount I will add',month:'Month',year:'Year',endPeriod:'At the end of each period',
       yearsTarget:'How many years do I have?',yearsUnit:'years',solveHint:'We calculate the contribution needed.',returnRate:'Annual return I am assuming',returnHint:'An assumption, not a promise.',
@@ -124,7 +124,7 @@
     $$('[data-i18n]').forEach(el=>el.textContent=tx(el.dataset.i18n));
     $$('[data-i18n-html]').forEach(el=>el.innerHTML=tx(el.dataset.i18nHtml));
     $('elBtn').setAttribute('aria-pressed',lang==='el');$('enBtn').setAttribute('aria-pressed',lang==='en');
-    document.title=lang==='el'?'Wealth Goal Planner · Ο στόχος σου, ένα απλό πλάνο':'Wealth Goal Planner · Your goal, a simple plan';
+    document.title=lang==='el'?'Wealth Goal Planner – Υπολογιστής στόχου αποταμίευσης':'Wealth Goal Planner – Savings Goal Calculator';
     $('closeDialog').setAttribute('aria-label',tx('close'));
     $('supportClose').setAttribute('aria-label',tx('close'));
     $('coffeeBtn').title=tx('coffeeTooltip');$('coffeeBtn').setAttribute('aria-label',tx('coffeeTooltip'));
