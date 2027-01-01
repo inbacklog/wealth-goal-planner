@@ -4,6 +4,8 @@
 #supportCard .support-picker [aria-pressed=true]{color:white;background:var(--primary,#1852a0);border-color:transparent}
 #supportCard [data-method][hidden]{display:none}
 #supportCard [data-method] img{image-rendering:pixelated}
+#supportCard [data-method=coffee] img{image-rendering:auto;width:174px;border-width:16px}
+#supportCard [data-method=lightning] img{image-rendering:auto;width:184px;border:0}
 #supportCard [data-method] [dir=ltr]{display:block;overflow-wrap:anywhere;user-select:all;line-height:1.45}
 #supportCard [role=status]{font-size:13px;margin:9px 0 0;text-align:center}
 #supportCard [role=status]:empty{display:none}

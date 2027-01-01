@@ -2,7 +2,7 @@
  * Increment VERSION whenever changing app files in a future release.
  */
 'use strict';
-const VERSION = '1.0.3';
+const VERSION = '1.0.4';
 const PREFIX = 'wealth-goal-planner-' + new URL(self.registration.scope).pathname + '-';
 const CACHE = PREFIX + VERSION;
 const ASSETS = ['./','./index.html','./styles.css','./engine.js','./app.js','./manifest.webmanifest','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/icon-maskable.png'];
