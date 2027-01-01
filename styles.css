@@ -33,3 +33,4 @@ dialog{border:1px solid var(--border);background:var(--surface);color:var(--ink)
 .scroll-hint{display:none;font-size:10px;color:var(--muted);margin-top:10px}
 @media(max-width:800px){.scroll-hint{display:block}}
 @media(max-width:390px){.money-grid{grid-template-columns:1fr}}
+@media(max-width:520px){#supportCard{max-height:min(680px,calc(100dvh - 76px - env(safe-area-inset-bottom)))}}

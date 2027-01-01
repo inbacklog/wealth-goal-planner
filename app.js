@@ -390,6 +390,7 @@
         selection.addRange(range);
         status.textContent = greek ? 'Επίλεξε Αντιγραφή για το επιλεγμένο κείμενο.' : 'Copy the selected address.';
       }
+      if (button.getClientRects().length) card.scrollTop = card.scrollHeight;
     });
   }
   function showHelp(){
