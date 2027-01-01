@@ -7,7 +7,7 @@
   const $ = id => document.getElementById(id);
   const $$ = selector => Array.from(document.querySelectorAll(selector));
   const COFFEE_URL = 'https://buymeacoffee.com/inbacklog';
-  const LIGHTNING_ADDRESS = 'doableshrimp862@walletofsatoshi.com';
+  const card = $('supportCard');
   const PUBLIC_URL = 'https://inbacklog.github.io/wealth-goal-planner/';
   const PREF_KEY = 'wealth-goal-planner:prefs:v1';
   const SAVE_KEY = 'wealth-goal-planner:scenarios:v1';
@@ -31,7 +31,7 @@
       breakdown:'Δες την εξέλιξη ανά έτος',breakdownHint:'Ποσά στο τέλος κάθε έτους. Η τελευταία γραμμή μπορεί να είναι μέρος έτους.',export:'Εξαγωγή CSV',
       bottomNote:'<strong>Δεν υπάρχει μία «σωστή» απόδοση.</strong> Δοκίμασε και χαμηλότερα ποσοστά. Το εργαλείο δεν προτείνει επενδύσεις και δεν υπολογίζει την πιθανότητα να πετύχεις τον στόχο.',
       footerTag:'Λιγότερη πολυπλοκότητα. Περισσότερη εικόνα.',method:'Παραδοχές & απόρρητο',install:'Στο κινητό σου',mobileLabel:'Ο στόχος σου σε',coffeeTooltip:'Κερνάς έναν καφέ;',
-      supportTitle:'Buy Me A Coffee',supportIntro:'Προαιρετική υποστήριξη αν σου φάνηκε χρήσιμο το εργαλείο.',supportBmcTitle:'1) Buy Me a Coffee',supportBmcOpen:'Open Buy Me a Coffee',supportBmcNote:'Απλή επιλογή για τους περισσότερους χρήστες.',supportLightningTitle:'2) Bitcoin Lightning wallet',supportLightningCopy:'Αντιγραφή Lightning address',supportLightningNote:'Εναλλακτική επιλογή για πιο private / crypto-friendly χρήση.',lightningCopied:'Το Lightning address αντιγράφηκε.',
+      supportTitle:'Buy Me A Coffee',supportIntro:'Προαιρετική υποστήριξη αν σου φάνηκε χρήσιμο το εργαλείο.',supportBmcOpen:'Open Buy Me a Coffee',supportBmcNote:'Απλή επιλογή για τους περισσότερους χρήστες.',supportCopyAddress:'Αντιγραφή διεύθυνσης',supportSparkNote:'Χρησιμοποίησε πορτοφόλι που υποστηρίζει USDB στο Spark.',
       themeDark:'Σκούρο θέμα',themeLight:'Φωτεινό θέμα',close:'Κλείσιμο',offline:'Εκτός σύνδεσης',now:'Ήδη εκεί',today:'Σήμερα',yearsSmall:'έτη',monthsSmall:'μήνες',
       required:'ΥΠΟΘΕΤΙΚΗ ΚΑΤΑΒΟΛΗ ΠΟΥ ΧΡΕΙΑΖΕΤΑΙ',perMonth:'/ μήνα',perYear:'/ έτος',notReached:'Όχι εντός ορίου',checkInputs:'Έλεγξε τα ποσά',
       startingProgress:'του στόχου ήδη',realGoalHint:'Σε σημερινή αγοραστική δύναμη',atDeadline:'Στο τέλος του ορίζοντα',atGoal:'Στο πρώτο πέρασμα του στόχου',
@@ -66,7 +66,7 @@
       breakdown:'See the year-by-year breakdown',breakdownHint:'End-of-year amounts. The final row may be a partial year.',export:'Export CSV',
       bottomNote:'<strong>There is no single “right” return.</strong> Try lower rates too. This tool does not recommend investments or estimate the probability of reaching your goal.',
       footerTag:'Less complexity. More clarity.',method:'Assumptions & privacy',install:'On your phone',mobileLabel:'Time to your goal',coffeeTooltip:'Buy me a coffee?',themeDark:'Dark theme',themeLight:'Light theme',
-      supportTitle:'Buy Me A Coffee',supportIntro:'Optional support if you found the app useful.',supportBmcTitle:'1) Buy Me a Coffee',supportBmcOpen:'Open Buy Me a Coffee',supportBmcNote:'Simple option for most users.',supportLightningTitle:'2) Bitcoin Lightning wallet',supportLightningCopy:'Copy Lightning address',supportLightningNote:'Alternative option for privacy / crypto-friendly users.',lightningCopied:'Lightning address copied.',
+      supportTitle:'Buy Me A Coffee',supportIntro:'Optional support if you found the app useful.',supportBmcOpen:'Open Buy Me a Coffee',supportBmcNote:'Simple option for most users.',supportCopyAddress:'Copy address',supportSparkNote:'Use a wallet that supports USDB on Spark.',
       close:'Close',offline:'Offline',now:'Already there',today:'Today',yearsSmall:'yr',monthsSmall:'mo',required:'YOUR HYPOTHETICAL CONTRIBUTION',perMonth:'/ month',perYear:'/ year',notReached:'Not within limit',checkInputs:'Check your inputs',
       startingProgress:'of your goal already',realGoalHint:'In today’s purchasing power',atDeadline:'At the end of your horizon',atGoal:'At the first goal crossing',growthChart:'Illustrative portfolio value, total contributions and target over time.',
       initial:'Start',targetShare:'of the goal',savedToast:'Scenario saved in this browser.',duplicateToast:'This scenario is already saved.',saveFull:'You can keep 4 scenarios. Remove one to add another.',
@@ -361,8 +361,37 @@
     $('shareUrl').onclick=()=>{$('shareUrl').select();};
     if($('nativeShare'))$('nativeShare').onclick=async()=>{try{await navigator.share({title:'Wealth Goal Planner',text:lang==='el'?'Δες το υποθετικό πλάνο μου.':'Explore my hypothetical plan.',url:link});}catch(err){if(err.name!=='AbortError')toast(tx('copyManual'));}};
   }
-  function toggleSupport(force){const card=$('supportCard');const open=force===undefined?card.hidden:force;card.hidden=!open;$('coffeeBtn').setAttribute('aria-expanded',String(open));}
-  async function copyLightning(){try{await navigator.clipboard.writeText(LIGHTNING_ADDRESS);toast(tx('lightningCopied'));}catch(_){const i=document.createElement('input');i.value=LIGHTNING_ADDRESS;document.body.appendChild(i);i.select();document.execCommand('copy');i.remove();toast(tx('lightningCopied'));}}
+  function toggleSupport(force){const open=force===undefined?card.hidden:force;card.hidden=!open;if(open){card.scrollTop=0;card.querySelector('[role=status]').textContent='';}$('coffeeBtn').setAttribute('aria-expanded',String(open));}
+  for (const choice of card.querySelectorAll('[data-support]')) {
+    choice.addEventListener('click', () => {
+      for (const option of card.querySelectorAll('[data-support]')) {
+        option.setAttribute('aria-pressed', String(option === choice));
+      }
+      for (const pane of card.querySelectorAll('[data-method]')) {
+        pane.hidden = pane.dataset.method !== choice.dataset.support;
+      }
+      card.querySelector('[role=status]').textContent = '';
+      card.scrollTop = 0;
+    });
+  }
+  for (const button of card.querySelectorAll('[data-address]')) {
+    button.addEventListener('click', async () => {
+      const field = document.getElementById(button.dataset.address);
+      const status = card.querySelector('[role=status]');
+      const greek = document.documentElement.lang.startsWith('el');
+      try {
+        await navigator.clipboard.writeText(field.textContent);
+        status.textContent = greek ? 'Η διεύθυνση αντιγράφηκε.' : 'Address copied.';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(field);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = greek ? 'Επίλεξε Αντιγραφή για το επιλεγμένο κείμενο.' : 'Copy the selected address.';
+      }
+    });
+  }
   function showHelp(){
     const body=lang==='el'?`
       <h3>01 · Πότε φτάνω στον στόχο;</h3><p>Βάλε στόχο, αρχικό κεφάλαιο, τακτική καταβολή και μια υποθετική ετήσια απόδοση. Τα αποτελέσματα αλλάζουν αμέσως. Η πράσινη κάρτα δείχνει τον πρώτο μήνα που το χαρτοφυλάκιο φτάνει ή ξεπερνά τον στόχο.</p>
@@ -441,7 +470,7 @@
   $('saveBtn').onclick=()=>{if(!isValid)return;if(saved.some(s=>JSON.stringify(E.validate(s.plan))===JSON.stringify(E.validate(state))))return toast(tx('duplicateToast'));if(saved.length>=4)return toast(tx('saveFull'));const next=[...saved,{id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),plan:{...state}}];if(!writeStorage(SAVE_KEY,next))return toast(tx('storageError'));saved=next;renderSaved();toast(tx('savedToast'));};
   $('savedGrid').onclick=e=>{const load=e.target.closest('[data-load]'),remove=e.target.closest('[data-remove]');if(load){const s=saved.find(v=>v.id===load.dataset.load);if(!s)return;state=E.validate(s.plan);$('advanced').open=state.realTarget||!!state.fee||!!state.increase;loadForm();update();$('planner').scrollIntoView({behavior:'smooth'});}if(remove){const next=saved.filter(v=>v.id!==remove.dataset.remove);if(!writeStorage(SAVE_KEY,next))return toast(tx('storageError'));saved=next;renderSaved();}};
   $('clearSavedBtn').onclick=()=>{if(!writeStorage(SAVE_KEY,[]))return toast(tx('storageError'));saved=[];renderSaved();};
-  $('shareBtn').onclick=showShare;$('coffeeBtn').onclick=()=>toggleSupport();$('supportClose').onclick=()=>toggleSupport(false);$('supportCopy').onclick=copyLightning;$('helpBtn').onclick=showHelp;$('methodBtn').onclick=showMethod;$('installBtn').onclick=showInstall;$('exportBtn').onclick=exportCSV;
+  $('shareBtn').onclick=showShare;$('coffeeBtn').onclick=()=>toggleSupport();$('supportClose').onclick=()=>toggleSupport(false);$('helpBtn').onclick=showHelp;$('methodBtn').onclick=showMethod;$('installBtn').onclick=showInstall;$('exportBtn').onclick=exportCSV;
   $('closeDialog').onclick=()=>$('infoDialog').close();
   $('infoDialog').addEventListener('click',e=>{const box=$('infoDialog').getBoundingClientRect();if(e.target===$('infoDialog')&&(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom))$('infoDialog').close();});
   document.addEventListener('click',e=>{const card=$('supportCard'),fab=$('coffeeBtn');if(card.hidden)return;if(card.contains(e.target)||fab.contains(e.target))return;toggleSupport(false);});

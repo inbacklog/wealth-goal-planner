@@ -2,10 +2,11 @@
  * Increment VERSION whenever changing app files in a future release.
  */
 'use strict';
-const VERSION = '1.0.1';
+const VERSION = '1.0.2';
 const PREFIX = 'wealth-goal-planner-' + new URL(self.registration.scope).pathname + '-';
 const CACHE = PREFIX + VERSION;
 const ASSETS = ['./','./index.html','./styles.css','./engine.js','./app.js','./manifest.webmanifest','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/icon-maskable.png'];
+ASSETS.push(...['buymeacoffee','wallet-of-satoshi','bitcoin-onchain','usdb-spark'].map(name=>'./assets/'+name+'-qr.png'));
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)));
   // An update waits for old tabs to close to avoid mixing incompatible assets.

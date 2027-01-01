@@ -160,26 +160,45 @@
   <button class="mobile-result" id="mobileResult"><span id="mobileLabel" data-i18n="mobileLabel">Ο στόχος σου σε</span><strong id="mobileValue">—</strong><svg class="icon"><use href="#i-arrow"/></svg></button>
   <button class="coffee-fab" id="coffeeBtn" aria-expanded="false" aria-controls="supportCard" aria-label="Buy me a coffee" title="Buy me a coffee"><svg class="icon"><use href="#i-coffee"/></svg><span class="coffee-label" data-i18n="coffeeTooltip">Κερνάς έναν καφέ;</span></button>
   <aside class="support-card" id="supportCard" hidden aria-label="Support options">
-    <div class="support-head"><h3 data-i18n="supportTitle">Buy me a coffee</h3><button class="support-close" id="supportClose" type="button" aria-label="Close">×</button></div>
+    <div class="support-head"><h3 id="supportTitle" data-i18n="supportTitle">Buy me a coffee</h3><button class="support-close" id="supportClose" type="button" aria-label="Close">×</button></div>
     <p class="support-intro" data-i18n="supportIntro">Optional support if you found the app useful.</p>
-    <section class="support-section" aria-label="Buy Me a Coffee">
-      <h4 data-i18n="supportBmcTitle">1) Buy Me a Coffee</h4>
+    <div class="support-picker" role="group" aria-labelledby="supportTitle">
+      <button type="button" data-support="coffee" aria-pressed="true">Buy Me a Coffee</button>
+      <button type="button" data-support="lightning" aria-pressed="false">BTC · Lightning</button>
+      <button type="button" data-support="bitcoin" aria-pressed="false">BTC · On-chain</button>
+      <button type="button" data-support="spark" aria-pressed="false">USDB · Spark</button>
+    </div>
+    <section class="support-section" data-method="coffee" aria-label="Buy Me a Coffee">
+      <h4>Buy Me a Coffee</h4>
       <a class="support-address" href="https://buymeacoffee.com/inbacklog" target="_blank" rel="noopener noreferrer">buymeacoffee.com/inbacklog</a>
       <img class="support-qr" src="assets/buymeacoffee-qr.png" alt="Buy Me a Coffee QR code">
       <div class="support-actions">
-        <a class="ghost support-link" href="https://buymeacoffee.com/inbacklog" target="_blank" rel="noopener noreferrer" data-i18n="supportBmcOpen">Open Buy Me a Coffee</a>
+        <a class="ghost support-link coffee-link" href="https://buymeacoffee.com/inbacklog" target="_blank" rel="noopener noreferrer" data-i18n="supportBmcOpen">Open Buy Me a Coffee</a>
       </div>
       <p class="support-note" data-i18n="supportBmcNote">Simple option for most users.</p>
     </section>
-    <section class="support-section" aria-label="Bitcoin Lightning">
-      <h4 data-i18n="supportLightningTitle">2) Bitcoin Lightning wallet</h4>
-      <a class="support-address" href="lightning:doableshrimp862@walletofsatoshi.com">doableshrimp862@walletofsatoshi.com</a>
+    <section class="support-section" data-method="lightning" hidden aria-label="Bitcoin Lightning">
+      <h4>Bitcoin Lightning (BTC)</h4>
+      <a class="support-address" id="lightningAddress" dir="ltr" href="lightning:doableshrimp862@walletofsatoshi.com">doableshrimp862@walletofsatoshi.com</a>
       <img class="support-qr" src="assets/wallet-of-satoshi-qr.png" alt="Wallet of Satoshi Lightning QR code">
       <div class="support-actions">
-        <button class="ghost support-copy" id="supportCopy" type="button" data-i18n="supportLightningCopy">Copy Lightning address</button>
+        <button class="ghost support-copy" id="supportCopy" type="button" data-address="lightningAddress" data-i18n="supportCopyAddress">Copy address</button>
       </div>
-      <p class="support-note" data-i18n="supportLightningNote">Alternative option for privacy/crypto-friendly users.</p>
     </section>
+    <section class="support-section" data-method="bitcoin" hidden aria-label="Bitcoin on-chain">
+      <h4>Bitcoin on-chain (BTC)</h4>
+      <a class="support-address" id="bitcoinAddress" dir="ltr" href="bitcoin:bc1psws0u5ezpcwfr4xezjljy08nwazll0nnzkyg2u2vaqlljaul0llq2q8q5e">bc1psws0u5ezpcwfr4xezjljy08nwazll0nnzkyg2u2vaqlljaul0llq2q8q5e</a>
+      <img class="support-qr" src="assets/bitcoin-onchain-qr.png" alt="Bitcoin on-chain QR">
+      <button class="ghost support-copy" type="button" data-address="bitcoinAddress" data-i18n="supportCopyAddress">Copy address</button>
+    </section>
+    <section class="support-section" data-method="spark" hidden aria-label="Bitcoin USD on Spark">
+      <h4>Bitcoin USD (USDB) · Spark</h4>
+      <span class="support-address" id="sparkAddress" dir="ltr">spark1pgss8affpsp7yc5jy24cr8xwq8rv404f5l4v590423gkyrgzgae99r3u3yvvdc</span>
+      <img class="support-qr" src="assets/usdb-spark-qr.png" alt="USDB · Spark QR">
+      <button class="ghost support-copy" type="button" data-address="sparkAddress" data-i18n="supportCopyAddress">Copy address</button>
+      <p class="support-note" data-i18n="supportSparkNote">Use a wallet that supports USDB on Spark.</p>
+    </section>
+    <p role="status"></p>
   </aside>
   <div class="toast" id="toast" role="status" hidden></div>
   <span class="sr-only" id="liveResult" role="status" aria-live="polite" aria-atomic="true"></span>
